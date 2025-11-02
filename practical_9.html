@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Form Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    form {
+      width: 350px;=
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+<form id="regForm" onsubmit="return validateForm()">
+  <label>First Name:</label>
+  <input type="text" id="firstName" placeholder="Enter your first name">
+
+  <label>Last Name:</label>
+  <input type="text" id="lastName" placeholder="Enter your last name">
+
+  <label>Password:</label>
+  <input type="password" id="password" placeholder="Enter password">
+
+  <label>Email:</label>
+  <input type="text" id="email" placeholder="example@domain.com">
+
+  <label>Mobile Number:</label>
+  <input type="text" id="mobile" placeholder="10-digit mobile number">
+
+  <label>Address:</label>
+  <textarea id="address" rows="3" placeholder="Enter your address"></textarea>
+
+  <button type="submit">Register</button>
+</form>
+
+<script>
+function validateForm() {
+  const firstName = document.getElementById("firstName").value.trim();
+  const lastName  = document.getElementById("lastName").value.trim();
+  const password  = document.getElementById("password").value.trim();
+  const email     = document.getElementById("email").value.trim();
+  const mobile    = document.getElementById("mobile").value.trim();
+  const address   = document.getElementById("address").value.trim();
+
+  // 1. First Name: Only alphabets, min length 6
+  const nameRegex = /^[A-Za-z]+$/;
+  if (!nameRegex.test(firstName) || firstName.length < 6) {
+    alert("First Name must contain only alphabets and be at least 6 characters long.");
+    return false;
+  }
+
+  // 2. Last Name: Should not be empty
+  if (lastName === "") {
+    alert("Last Name cannot be empty.");
+    return false;
+  }
+
+  // 3. Password: Minimum length 6
+  if (password.length < 6) {
+    alert("Password must be at least 6 characters long.");
+    return false;
+  }
+
+  // 4. Email: Must follow standard pattern
+  const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+  if (!emailRegex.test(email)) {
+    alert("Please enter a valid email address (e.g., name@domain.com).");
+    return false;
+  }
+
+  // 5. Mobile: Exactly 10 digits
+  const mobileRegex = /^[0-9]{10}$/;
+  if (!mobileRegex.test(mobile)) {
+    alert("Mobile number must contain exactly 10 digits.");
+    return false;
+  }
+
+  // 6. Address: Should not be empty
+  if (address === "") {
+    alert("Address cannot be empty.");
+    return false;
+  }
+
+  alert("Registration Successful!");
+  return true;
+}
+</script>
+
+</body>
+</html>
